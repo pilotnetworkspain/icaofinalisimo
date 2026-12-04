@@ -4,6 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ICAO ELP · Pilot Network</title>
+  <script>
+  /* TEMA «WEB» (4-dic-2026). César: «en la parte de Examinadores ICAO sigue los patrones que te he dicho: que se
+     parezca al mismo diseño que el home, First Officer, preparación de entrevistas, plantillas». La web nueva
+     incrusta esta página con ?tema=web: entonces lleva el diseño de la web (fondo transparente para que se vea su
+     cuadrícula, títulos, azules, tarjetas de cristal) y le dice a la web cuánto mide (sin huecos ni cortes).
+     SIN el parámetro (la web de Webador, o abierta suelta) se ve exactamente como antes.
+     VUELTA ATRÁS: quitar este script, el <style id="pn-tema-web"> y el script del final; o la etiqueta git
+     «antes-tema-web-4dic». */
+  (function () {
+    try {
+      if (!/[?&]tema=web(&|$)/.test(location.search)) return;
+      document.documentElement.classList.add('pn-tema-web');
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap';
+      document.head.appendChild(l);
+    } catch (e) {}
+  })();
+  </script>
 </head>
 <body>
 <style>
@@ -412,6 +431,148 @@ body { font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+<style id="pn-tema-web">
+/* ── TEMA «WEB» (4-dic-2026): solo con ?tema=web (ver el script de <head>). Los colores de cada colaborador
+   (Iván ámbar, Airborne verde, AviationLAB azul y naranja) se quedan; cambian fondos, letras, títulos y botones. ── */
+html.pn-tema-web { color-scheme: dark; }
+html.pn-tema-web, html.pn-tema-web body, html.pn-tema-web main, html.pn-tema-web section { background: transparent !important; }
+html.pn-tema-web .pn-elp {
+  --pn-bg: transparent; --pn-card: rgba(255,255,255,.035); --pn-ink: #eaeffb; --pn-ink-soft: #b9c5dc; --pn-ink-mute: #93a1bd;
+  --pn-line: rgba(255,255,255,.08); --pn-line-strong: rgba(146,180,235,.22);
+  --pn-cyan: #8ab4ff; --pn-cyan-deep: #8ab4ff; --pn-blue: #4d8ffb; --pn-blue-deep: #3f7ff0; --pn-indigo: #a78bfa;
+  --pn-shadow-sm: 0 0 0 transparent; --pn-shadow: 0 22px 44px -26px rgba(0,0,0,.8); --pn-shadow-lg: 0 26px 50px -28px rgba(0,0,0,.9);
+  --pn-font-display: "Helvetica Neue", Arial, sans-serif; --pn-font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: transparent !important; color: var(--pn-ink);
+}
+html.pn-tema-web .pn-elp h1, html.pn-tema-web .pn-elp h2, html.pn-tema-web .pn-elp h3 { font-weight: 700; letter-spacing: -.028em; text-transform: none; }
+
+/* Portada: sin cielo, nubes ni ola (detrás está la cuadrícula de la web). */
+html.pn-tema-web .pn-sky, html.pn-tema-web .pn-hero__wave { display: none !important; }
+html.pn-tema-web .pn-hero { padding-top: clamp(28px, 5vw, 72px); padding-bottom: clamp(36px, 5vw, 64px); }
+html.pn-tema-web .pn-hero__chip {
+  gap: 8px; padding: 6px 13px; border: 1px solid rgba(110,168,255,.28); background: rgba(77,143,251,.1); backdrop-filter: none;
+  font: 700 12px/1.35 var(--pn-font-body); letter-spacing: .16em; color: #8ab4ff;
+}
+html.pn-tema-web .pn-hero__dot { background: #3fb950; box-shadow: 0 0 0 4px rgba(63,185,80,.14); }
+html.pn-tema-web .pn-hero__title { font-size: clamp(44px, 6.4vw, 88px); line-height: 1.02; text-transform: none; text-shadow: none; color: #fff; }
+html.pn-tema-web .pn-hero__title-accent {
+  display: inline-block; padding-bottom: .06em; filter: none;
+  background: linear-gradient(90deg, #a78bfa 0%, #d38bff 45%, #f5c6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html.pn-tema-web .pn-hero__lead { color: #93a1bd; text-shadow: none; font-size: clamp(16px, 1.35vw, 18.5px); line-height: 1.6; }
+html.pn-tema-web .pn-hero__stats {
+  width: fit-content; max-width: 100%; padding: 16px 24px; gap: 12px clamp(22px, 4vw, 44px); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px; background: rgba(255,255,255,.035);
+}
+html.pn-tema-web .pn-stat__num { font-family: var(--pn-font-display); font-weight: 700; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.02em; color: #cfe1ff; text-shadow: none; }
+html.pn-tema-web .pn-stat__lbl { font-size: 11px; letter-spacing: .16em; color: #7f8da6; }
+
+/* Cabeceras de sección: la pastilla y el titular de la web. */
+html.pn-tema-web .pn-eyebrow {
+  display: inline-flex; align-items: center; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(110,168,255,.28);
+  background: rgba(77,143,251,.1); font: 700 12px/1.35 var(--pn-font-body); letter-spacing: .16em; color: #8ab4ff; margin-bottom: 16px;
+}
+html.pn-tema-web .pn-section-title { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; color: #fff; margin-bottom: 16px; }
+html.pn-tema-web .pn-section-sub { color: #93a1bd; }
+
+/* Tarjetas: cristal. */
+html.pn-tema-web .pn-info__card { border-radius: 18px; }
+html.pn-tema-web .pn-info__card:hover, html.pn-tema-web .pn-card:hover { border-color: rgba(110,168,255,.35); }
+html.pn-tema-web .pn-info__card h3 { font-size: 22px; color: #fff; }
+html.pn-tema-web .pn-info__icon { background: rgba(138,180,255,.1); color: #8ab4ff; }
+html.pn-tema-web .pn-info__card--blue .pn-info__icon { background: rgba(77,143,251,.12); color: #8ab4ff; }
+html.pn-tema-web .pn-info__card--coral .pn-info__icon { background: rgba(244,63,94,.12); color: #fb7185; }
+html.pn-tema-web .pn-info__card--amber .pn-info__icon { background: rgba(245,158,11,.12); color: #fbbf24; }
+html.pn-tema-web .pn-card--featured { background: linear-gradient(180deg, rgba(245,158,11,.10) 0%, rgba(255,255,255,.03) 38%); border-color: rgba(253,230,138,.26); }
+html.pn-tema-web .pn-card--green { background: linear-gradient(180deg, rgba(34,197,94,.10) 0%, rgba(255,255,255,.03) 38%); border-color: rgba(134,239,172,.26); }
+html.pn-tema-web .pn-card--blue { background: linear-gradient(180deg, rgba(0,112,255,.12) 0%, rgba(255,255,255,.03) 38%); border-color: rgba(147,197,253,.28); }
+html.pn-tema-web .pn-card__avatar { border-color: #0b1120; }
+html.pn-tema-web .pn-card__logo { border-color: rgba(255,255,255,.12); }
+html.pn-tema-web .pn-card__name { font-size: 21px; font-weight: 700; letter-spacing: -.02em; text-transform: none; color: #fff; }
+html.pn-tema-web .pn-card--featured .pn-card__role { color: #fbbf24; }
+html.pn-tema-web .pn-card--green .pn-card__role { color: #4ade80; }
+html.pn-tema-web .pn-card--blue .pn-card__role { color: #6ea8ff; }
+html.pn-tema-web .pn-card__check { background: rgba(138,180,255,.14); color: #8ab4ff; }
+html.pn-tema-web .pn-card--featured .pn-card__check { background: rgba(245,158,11,.16); color: #fbbf24; }
+html.pn-tema-web .pn-card--green .pn-card__check { background: rgba(34,197,94,.16); color: #4ade80; }
+html.pn-tema-web .pn-card__tag { background: rgba(255,255,255,.04); }
+html.pn-tema-web .pn-card__actions { background: rgba(255,255,255,.02); }
+html.pn-tema-web .pn-card--featured .pn-card__actions { background: rgba(245,158,11,.05); }
+html.pn-tema-web .pn-card--green .pn-card__actions { background: rgba(34,197,94,.05); }
+/* Botones: redondos y sin mayúsculas, como los de la web. El naranja de AviationLAB se queda. */
+html.pn-tema-web .pn-card__btn, html.pn-tema-web .pn-btn { border-radius: 999px; text-transform: none; letter-spacing: .01em; font-family: var(--pn-font-body); font-weight: 600; }
+html.pn-tema-web .pn-card__btn { font-size: 13.5px; background: rgba(255,255,255,.03); border-color: rgba(110,168,255,.3); }
+html.pn-tema-web .pn-card__btn:hover { background: rgba(77,143,251,.16); border-color: #8ab4ff; color: #fff; box-shadow: none; }
+/* Los colores de marca al pasar por encima (WhatsApp, Instagram, Telegram, web, dossier), como antes. */
+html.pn-tema-web .pn-card__btn--whatsapp:hover { background: #10b981; border-color: #10b981; }
+html.pn-tema-web .pn-card__btn--ig:hover { background: #ec4899; border-color: #ec4899; }
+html.pn-tema-web .pn-card__btn--telegram:hover { background: #0088cc; border-color: #0088cc; }
+html.pn-tema-web .pn-card__btn--web:hover { background: #4f46e5; border-color: #4f46e5; }
+html.pn-tema-web .pn-card__btn--flyer:hover { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #f59e0b; }
+html.pn-tema-web .pn-card__btn--primary { background: #FF8F00; border-color: #FF8F00; color: #1a1a1a; font-size: 14px; }
+html.pn-tema-web .pn-card__btn--primary:hover { background: #e67f00; border-color: #e67f00; color: #1a1a1a; }
+html.pn-tema-web .pn-btn { font-size: 15px; }
+html.pn-tema-web .pn-btn--primary { background: linear-gradient(135deg, #5b9bff 0%, #3f7ff0 100%); box-shadow: 0 14px 34px -16px rgba(77,143,251,.9); }
+html.pn-tema-web .pn-btn--primary:hover { background: linear-gradient(135deg, #6ea8ff 0%, #4d8ffb 100%); box-shadow: 0 14px 34px -14px rgba(77,143,251,.95); }
+html.pn-tema-web .pn-btn--ghost { background: rgba(255,255,255,.03); color: #fff; border-color: rgba(110,168,255,.35); }
+
+/* La opinión y los comentarios. */
+html.pn-tema-web .pn-testimonial { background: linear-gradient(135deg, rgba(245,158,11,.10) 0%, rgba(255,255,255,.03) 100%); border-color: rgba(253,230,138,.24); }
+html.pn-tema-web .pn-testimonial__text strong { color: #fbbf24; }
+html.pn-tema-web .pn-form { border-radius: 18px; }
+html.pn-tema-web .pn-field input, html.pn-tema-web .pn-field select, html.pn-tema-web .pn-field textarea { background: rgba(255,255,255,.04); border-radius: 12px; }
+html.pn-tema-web .pn-field input:focus, html.pn-tema-web .pn-field select:focus, html.pn-tema-web .pn-field textarea:focus { background: rgba(255,255,255,.06); border-color: #4d8ffb; box-shadow: 0 0 0 4px rgba(77,143,251,.15); }
+html.pn-tema-web .pn-field select option { background: #0b1120; color: #eaeffb; }
+html.pn-tema-web .pn-field input::placeholder, html.pn-tema-web .pn-field textarea::placeholder { color: rgba(147,161,189,.7); }
+html.pn-tema-web .pn-form-message.is-ok { background: rgba(34,197,94,.12); color: #86efac; border-color: rgba(134,239,172,.3); }
+html.pn-tema-web .pn-form-message.is-err { background: rgba(244,63,94,.12); color: #fda4af; border-color: rgba(253,164,175,.3); }
+html.pn-tema-web .pn-comment.pn-comment--green { background: linear-gradient(135deg, rgba(34,197,94,.10) 0%, rgba(255,255,255,.03) 100%); border-color: rgba(134,239,172,.24); }
+html.pn-tema-web .pn-comment.pn-comment--blue { background: linear-gradient(135deg, rgba(37,99,235,.12) 0%, rgba(255,255,255,.03) 100%); border-color: rgba(191,219,254,.24); }
+html.pn-tema-web .pn-comment__pro { background: rgba(245,158,11,.14); color: #fbbf24; border-color: rgba(253,230,138,.3); }
+html.pn-tema-web .pn-comment.pn-comment--green .pn-comment__pro { background: rgba(34,197,94,.14); color: #4ade80; border-color: rgba(134,239,172,.3); }
+html.pn-tema-web .pn-comment.pn-comment--blue .pn-comment__pro { background: rgba(37,99,235,.18); color: #93c5fd; border-color: rgba(191,219,254,.3); }
+
+/* La ventana del dossier. Dentro de la web la página mide lo que su contenido, así que «fixed» la centraba en
+   mitad de la página entera, lejos de donde se pulsó y enorme. Aquí se abre en el trozo que el visitante tiene
+   delante (la web le dice cuál con --pn-vista-top y --pn-vista-alto). */
+html.pn-tema-web .pn-modal { position: absolute; top: var(--pn-vista-top, 0px); bottom: auto; height: var(--pn-vista-alto, 100vh); }
+html.pn-tema-web .pn-modal__panel { max-height: calc(var(--pn-vista-alto, 100vh) * .92); background: #0b1120; border: 1px solid rgba(255,255,255,.1); }
+html.pn-tema-web .pn-modal__img { max-height: calc(var(--pn-vista-alto, 100vh) * .7); }
+html.pn-tema-web .pn-modal__actions { background: #0b1120; border-top-color: rgba(255,255,255,.08); }
+
+@media (max-width: 760px) {
+  html.pn-tema-web .pn-hero__title { font-size: clamp(38px, 11vw, 54px); }
+  html.pn-tema-web .pn-hero__chip, html.pn-tema-web .pn-eyebrow { font-size: 10.5px; letter-spacing: .12em; }
+  html.pn-tema-web .pn-section-title { font-size: clamp(28px, 8.4vw, 38px); }
+  html.pn-tema-web .pn-hero__stats { padding: 14px 18px; }
+}
+</style>
+<script>
+/* TEMA «WEB» (4-dic-2026): cuánto mide la página, para que la web ajuste el marco (sin huecos ni cortes), y dónde
+   está mirando el visitante, para abrir ahí la ventana del dossier. Solo con ?tema=web. */
+(function () {
+  var d = document.documentElement;
+  if (!d.classList.contains('pn-tema-web') || window.parent === window) return;
+  var ultimo = 0;
+  function alto() { var el = document.getElementById('pnElp'); return el ? Math.ceil(el.getBoundingClientRect().bottom + (window.scrollY || 0)) : 0; }
+  function avisar(siempre) {
+    var h = alto(); if (!h || (!siempre && h === ultimo)) return; ultimo = h;
+    try { window.parent.postMessage({ type: 'pn-icao-alto', alto: h }, '*'); } catch (e) {}
+  }
+  var el = document.getElementById('pnElp');
+  if (el && 'ResizeObserver' in window) new ResizeObserver(function () { avisar(false); }).observe(el);
+  window.addEventListener('load', function () { avisar(true); setTimeout(function () { avisar(true); }, 1500); });
+  avisar(true);
+  window.addEventListener('message', function (ev) {
+    var m = ev.data; if (ev.source !== window.parent || !m) return;
+    if (m.type === 'pn-icao-pide-alto') avisar(true);
+    if (m.type === 'pn-icao-vista' && typeof m.top === 'number' && typeof m.alto === 'number') {
+      d.style.setProperty('--pn-vista-top', Math.max(0, Math.round(m.top)) + 'px');
+      d.style.setProperty('--pn-vista-alto', Math.max(240, Math.round(m.alto)) + 'px');
+    }
+  });
 })();
 </script>
 </body>
